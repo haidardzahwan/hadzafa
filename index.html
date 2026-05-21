@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>hadzafa.com</title>
+<meta name="description" content="Membangun Website Modern untuk Bisnis dan Personal Branding. Landing Page, Company Profile, Toko Online, Dashboard, Portfolio."/>
+<meta name="keywords" content="jasa website, pembuatan website, landing page, toko online, company profile, web developer indonesia"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#050A12;--bg2:#080F1C;--bg3:#0C1524;--bg4:#111D2E;
+--surface:#0F1929;--surface2:#162033;--surface3:#1A2840;
+--border:#1E3050;--border2:#253A5A;
+--text:#F0F6FF;--text2:#8BA8CC;--text3:#4A6A8A;
+--blue:#4A9FFF;--blue2:#60AFFF;--blue3:#2A7FDF;
+--neon:#5AB8FF;--neon2:#7ACCFF;--neon3:#3AA0E8;
+--accent:#00D4FF;--accent2:#00B8E0;
+--white:#FFFFFF;--success:#10D98A;--warning:#FFB830;--danger:#FF4D6A;
+--font-head:'Syne',sans-serif;--font-body:'DM Sans',sans-serif;
+--r:12px;--r2:16px;--r3:20px;--r4:24px;
+--shadow:0 4px 24px rgba(74,159,255,0.08);
+--glow:0 0 40px rgba(74,159,255,0.15);
+--transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:var(--font-head);line-height:1.2;font-weight:700}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--blue3)}
+
+/* SELECTION */
+::selection{background:rgba(74,159,255,0.25);color:var(--text)}
+
+/* PAGES */
+.page{display:none;min-height:100vh;animation:fadeIn 0.4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;background:rgba(5,10,18,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(30,48,80,0.5);transition:var(--transition)}
+.nav-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-family:var(--font-head);font-weight:800;font-size:1.4rem;color:var(--white);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--neon));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:white;font-weight:800}
+.logo span{color:var(--neon)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{color:var(--text2);text-decoration:none;padding:8px 14px;border-radius:8px;font-size:0.875rem;font-weight:500;transition:var(--transition);cursor:pointer}
+.nav-links a:hover,.nav-links a.active{color:var(--blue);background:rgba(74,159,255,0.08)}
+.nav-cta{background:linear-gradient(135deg,var(--blue),var(--neon));color:white!important;padding:8px 20px!important;border-radius:10px!important;font-weight:600!important}
+.nav-cta:hover{opacity:0.9;transform:translateY(-1px);box-shadow:0 8px 24px rgba(74,159,255,0.3)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{width:24px;height:2px;background:var(--text2);border-radius:1px;transition:var(--transition)}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(8,15,28,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:999;padding:1.5rem 5%}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;color:var(--text2);text-decoration:none;padding:14px 0;border-bottom:1px solid var(--border);font-size:1rem;cursor:pointer;transition:var(--transition)}
+.mobile-menu a:hover{color:var(--blue)}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-family:var(--font-head);font-weight:600;font-size:0.9375rem;text-decoration:none;cursor:pointer;border:none;transition:var(--transition);position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--neon));color:white;box-shadow:0 8px 32px rgba(74,159,255,0.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(74,159,255,0.4)}
+.btn-secondary{background:transparent;color:var(--blue);border:1.5px solid var(--border2)}
+.btn-secondary:hover{background:rgba(74,159,255,0.08);border-color:var(--blue);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,0.05);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:var(--border2)}
+.btn-sm{padding:10px 20px;font-size:0.875rem;border-radius:10px}
+.btn-danger{background:rgba(255,77,106,0.15);color:var(--danger);border:1px solid rgba(255,77,106,0.3)}
+.btn-success{background:rgba(16,217,138,0.15);color:var(--success);border:1px solid rgba(16,217,138,0.3)}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;transition:var(--transition)}
+.card:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-2px);box-shadow:var(--glow)}
+.card-glass{background:rgba(15,25,41,0.6);backdrop-filter:blur(16px);border:1px solid rgba(74,159,255,0.12);border-radius:var(--r3)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:6px;font-size:0.75rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase}
+.badge-blue{background:rgba(74,159,255,0.12);color:var(--blue2)}
+.badge-green{background:rgba(16,217,138,0.12);color:var(--success)}
+.badge-amber{background:rgba(255,184,48,0.12);color:var(--warning)}
+.badge-red{background:rgba(255,77,106,0.12);color:var(--danger)}
+.badge-purple{background:rgba(160,100,255,0.12);color:#B08AFF}
+
+/* SECTION */
+.section{padding:100px 5%;max-width:1400px;margin:0 auto}
+.section-sm{padding:60px 5%}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-label{font-size:0.8125rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:1rem}
+.section-label::before,.section-label::after{content:'';flex:1;max-width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--blue3))}
+.section-title{font-size:clamp(2rem,4vw,3rem);color:var(--white);margin-bottom:1rem}
+.section-subtitle{color:var(--text2);font-size:1.0625rem;max-width:600px;margin:0 auto;line-height:1.7}
+
+/* GRID */
+.grid{display:grid;gap:1.5rem}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+
+/* FORM */
+.form-group{margin-bottom:1.25rem}
+.form-label{display:block;font-size:0.875rem;font-weight:500;color:var(--text2);margin-bottom:8px}
+.form-control{width:100%;padding:12px 16px;background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-family:var(--font-body);font-size:0.9375rem;transition:var(--transition);outline:none}
+.form-control:focus{border-color:var(--blue);background:var(--surface3);box-shadow:0 0 0 4px rgba(74,159,255,0.08)}
+.form-control::placeholder{color:var(--text3)}
+select.form-control option{background:var(--bg3)}
+textarea.form-control{resize:vertical;min-height:120px}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:2rem 0}
+
+/* TAG */
+.tag{display:inline-flex;align-items:center;padding:4px 10px;background:rgba(74,159,255,0.08);border:1px solid rgba(74,159,255,0.15);color:var(--blue2);border-radius:6px;font-size:0.75rem;font-weight:500}
+
+/* BACK TO TOP */
+#backTop{position:fixed;bottom:30px;right:30px;width:44px;height:44px;background:linear-gradient(135deg,var(--blue),var(--neon));border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transform:translateY(20px);transition:var(--transition);z-index:900;border:none;color:white;font-size:1.2rem;box-shadow:0 8px 24px rgba(74,159,255,0.3)}
+#backTop.show{opacity:1;transform:translateY(0)}
+#backTop:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(74,159,255,0.4)}
+
+/* TOAST */
+.toast-container{position:fixed;top:90px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
+.toast{padding:14px 20px;border-radius:12px;font-size:0.875rem;font-weight:500;animation:toastIn 0.4s ease;display:flex;align-items:center;gap:10px;min-width:280px;max-width:380px;backdrop-filter:blur(16px);border:1px solid}
+.toast-success{background:rgba(16,217,138,0.12);border-color:rgba(16,217,138,0.25);color:var(--success)}
+.toast-error{background:rgba(255,77,106,0.12);border-color:rgba(255,77,106,0.25);color:var(--danger)}
+.toast-info{background:rgba(74,159,255,0.12);border-color:rgba(74,159,255,0.25);color:var(--blue2)}
+@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+
+/* SKELETON */
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--surface2) 50%,var(--surface) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* STAT */
+.stat-card{text-align:center;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2)}
+.stat-number{font-family:var(--font-head);font-size:2.5rem;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{color:var(--text2);font-size:0.875rem;margin-top:4px}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:0 5%;position:relative;overflow:hidden;padding-top:70px}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(74,159,255,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-mesh{position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(74,159,255,0.04) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(0,212,255,0.04) 0%,transparent 50%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(30,48,80,0.3) 1px,transparent 1px),linear-gradient(90deg,rgba(30,48,80,0.3) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,black,transparent);pointer-events:none}
+.hero-content{max-width:1400px;margin:0 auto;width:100%;padding:5rem 0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(74,159,255,0.08);border:1px solid rgba(74,159,255,0.2);border-radius:100px;font-size:0.8125rem;font-weight:600;color:var(--blue2);margin-bottom:2rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--neon);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{font-size:clamp(2.5rem,6vw,5rem);color:var(--white);margin-bottom:1.5rem;line-height:1.1}
+.hero-title .gradient-text{background:linear-gradient(135deg,var(--blue) 0%,var(--neon) 50%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:1.125rem;color:var(--text2);margin-bottom:2.5rem;max-width:600px;line-height:1.7}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:3rem}
+.hero-pill{padding:6px 14px;background:rgba(15,25,41,0.8);border:1px solid var(--border);border-radius:100px;font-size:0.8125rem;color:var(--text2)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text3);font-size:0.75rem}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--border2),transparent);animation:scrollLine 2s ease infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* FLOATING CARDS */
+.hero-visual{position:absolute;right:5%;top:50%;transform:translateY(-50%);width:min(500px,45%);display:none}
+@media(min-width:1100px){.hero-visual{display:block}}
+.float-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.25rem;margin-bottom:1rem;animation:float 4s ease infinite;position:relative}
+.float-card:nth-child(2){animation-delay:-1.5s;margin-left:40px}
+.float-card:nth-child(3){animation-delay:-3s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.float-dot{width:8px;height:8px;border-radius:50%;margin-right:6px;display:inline-block}
+
+/* SERVICES */
+.service-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;transition:var(--transition);position:relative;overflow:hidden;cursor:pointer}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,159,255,0.04),transparent);opacity:0;transition:var(--transition)}
+.service-card:hover::before{opacity:1}
+.service-card:hover{border-color:rgba(74,159,255,0.3);transform:translateY(-4px);box-shadow:0 20px 60px rgba(74,159,255,0.12)}
+.service-icon{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,rgba(74,159,255,0.12),rgba(0,212,255,0.06));border:1px solid rgba(74,159,255,0.15);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1.25rem}
+.service-price{font-family:var(--font-head);font-weight:800;font-size:1.5rem;color:var(--blue);margin-bottom:0.5rem}
+.service-price span{font-size:0.875rem;color:var(--text3);font-weight:400}
+.service-feature{display:flex;align-items:center;gap:8px;padding:6px 0;color:var(--text2);font-size:0.875rem;border-bottom:1px solid rgba(30,48,80,0.5)}
+.service-feature:last-of-type{border-bottom:none}
+.service-feature::before{content:'✓';color:var(--success);font-weight:700;flex-shrink:0}
+
+/* PRICING */
+.pricing-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);padding:2.5rem;transition:var(--transition);position:relative;overflow:hidden}
+.pricing-card.featured{background:linear-gradient(135deg,rgba(74,159,255,0.08),rgba(0,212,255,0.04));border-color:rgba(74,159,255,0.3);box-shadow:0 0 60px rgba(74,159,255,0.1)}
+.pricing-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--neon))}
+.pricing-popular{position:absolute;top:20px;right:20px;background:linear-gradient(135deg,var(--blue),var(--neon));color:white;padding:4px 12px;border-radius:100px;font-size:0.75rem;font-weight:700}
+.pricing-price{font-family:var(--font-head);font-weight:800;font-size:3rem;color:var(--white);line-height:1;margin:1.25rem 0 0.5rem}
+.pricing-price sup{font-size:1.25rem;vertical-align:top;margin-top:8px;color:var(--text2)}
+.pricing-price sub{font-size:0.875rem;font-weight:400;color:var(--text2)}
+.pricing-feature{display:flex;align-items:center;gap:10px;padding:10px 0;font-size:0.9375rem;border-bottom:1px solid rgba(30,48,80,0.5)}
+.pricing-feature:last-child{border-bottom:none}
+.pricing-feature .check{width:20px;height:20px;border-radius:50%;background:rgba(16,217,138,0.12);color:var(--success);display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0;font-weight:700}
+.pricing-feature .cross{width:20px;height:20px;border-radius:50%;background:rgba(74,74,74,0.12);color:var(--text3);display:flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0}
+
+/* TOGGLE */
+.toggle-wrap{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:3rem}
+.toggle{width:52px;height:28px;background:var(--surface2);border-radius:100px;position:relative;cursor:pointer;border:1px solid var(--border);transition:var(--transition)}
+.toggle.on{background:linear-gradient(135deg,var(--blue),var(--neon));border-color:transparent}
+.toggle-thumb{width:22px;height:22px;background:white;border-radius:50%;position:absolute;top:2px;left:3px;transition:var(--transition);box-shadow:0 2px 8px rgba(0,0,0,0.3)}
+.toggle.on .toggle-thumb{left:27px}
+.toggle-label{font-size:0.9375rem;color:var(--text2);font-weight:500}
+.toggle-label.active{color:var(--white);font-weight:600}
+.discount-badge{background:rgba(16,217,138,0.12);color:var(--success);padding:3px 10px;border-radius:100px;font-size:0.75rem;font-weight:700;border:1px solid rgba(16,217,138,0.2)}
+
+/* PORTFOLIO */
+.filter-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:2.5rem}
+.filter-btn{padding:8px 20px;border-radius:100px;border:1px solid var(--border);background:transparent;color:var(--text2);font-family:var(--font-body);font-size:0.875rem;font-weight:500;cursor:pointer;transition:var(--transition)}
+.filter-btn:hover{border-color:var(--border2);color:var(--text)}
+.filter-btn.active{background:linear-gradient(135deg,var(--blue),var(--neon));border-color:transparent;color:white}
+.portfolio-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:var(--transition);cursor:pointer}
+.portfolio-card:hover{border-color:rgba(74,159,255,0.3);transform:translateY(-4px);box-shadow:0 20px 60px rgba(74,159,255,0.12)}
+.portfolio-thumb{height:220px;background:linear-gradient(135deg,var(--bg3),var(--surface2));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.portfolio-thumb-inner{width:85%;height:75%;background:var(--surface3);border-radius:8px;display:flex;align-items:flex-start;overflow:hidden;flex-direction:column;gap:6px;padding:12px}
+.portfolio-bar{height:8px;border-radius:4px;background:var(--border2);width:100%}
+.portfolio-bar.blue{background:linear-gradient(90deg,var(--blue3),var(--neon))}
+.portfolio-bar.sm{width:60%}
+.portfolio-bar.xs{width:40%}
+.portfolio-overlay{position:absolute;inset:0;background:rgba(5,10,18,0.85);display:flex;align-items:center;justify-content:center;gap:12px;opacity:0;transition:var(--transition)}
+.portfolio-card:hover .portfolio-overlay{opacity:1}
+.portfolio-info{padding:1.25rem}
+.portfolio-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ORDER FORM */
+.order-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);padding:2.5rem}
+.price-calc{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;position:sticky;top:90px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}
+.price-row:last-child{border-bottom:none}
+.price-total{font-family:var(--font-head);font-size:1.75rem;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.upload-area{border:2px dashed var(--border2);border-radius:var(--r);padding:2rem;text-align:center;cursor:pointer;transition:var(--transition)}
+.upload-area:hover{border-color:var(--blue);background:rgba(74,159,255,0.04)}
+
+/* ADMIN / DASHBOARD */
+.dash-layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh;padding-top:70px}
+.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:1.5rem;position:sticky;top:70px;height:calc(100vh - 70px);overflow-y:auto}
+.sidebar-section{margin-bottom:1.5rem}
+.sidebar-label{font-size:0.6875rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);padding:0 12px;margin-bottom:8px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--text2);font-size:0.9rem;font-weight:500;cursor:pointer;transition:var(--transition)}
+.sidebar-item:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.sidebar-item.active{color:var(--blue);background:rgba(74,159,255,0.08)}
+.sidebar-item .dot{width:8px;height:8px;border-radius:50%;background:var(--warning);flex-shrink:0}
+.dash-content{padding:2rem;background:var(--bg);overflow-y:auto}
+.dash-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem}
+.dash-title{font-size:1.5rem;font-weight:700;color:var(--white)}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-bottom:2rem}
+.metric-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem}
+.metric-label{font-size:0.8125rem;color:var(--text3);font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+.metric-value{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--white);margin:0.5rem 0}
+.metric-change{font-size:0.8125rem;font-weight:600}
+.metric-change.up{color:var(--success)}
+.metric-change.down{color:var(--danger)}
+
+/* TABLE */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.table-head{display:flex;align-items:center;justify-content:space-between;padding:1.25rem 1.5rem;border-bottom:1px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+thead th{padding:12px 16px;text-align:left;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);background:rgba(255,255,255,0.02)}
+tbody tr{border-bottom:1px solid var(--border);transition:var(--transition)}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:rgba(74,159,255,0.03)}
+tbody td{padding:14px 16px;font-size:0.9rem;color:var(--text2)}
+tbody td:first-child{color:var(--text);font-weight:500}
+
+/* STATUS PILLS */
+.status{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;font-size:0.75rem;font-weight:600}
+.status::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.status-pending{background:rgba(255,184,48,0.1);color:var(--warning)}.status-pending::before{background:var(--warning)}
+.status-process{background:rgba(74,159,255,0.1);color:var(--blue)}.status-process::before{background:var(--blue)}
+.status-done{background:rgba(16,217,138,0.1);color:var(--success)}.status-done::before{background:var(--success)}
+.status-cancel{background:rgba(255,77,106,0.1);color:var(--danger)}.status-cancel::before{background:var(--danger)}
+
+/* CHART BAR */
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.chart-bar{width:100%;background:linear-gradient(to top,var(--blue3),var(--neon));border-radius:4px 4px 0 0;transition:height 0.6s cubic-bezier(0.4,0,0.2,1);position:relative}
+.chart-bar:hover .chart-tooltip{display:flex}
+.chart-bar-label{font-size:0.625rem;color:var(--text3);font-weight:600}
+.chart-tooltip{display:none;position:absolute;top:-32px;left:50%;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:0.75rem;font-weight:600;color:var(--text);white-space:nowrap;z-index:10}
+
+/* PROGRESS */
+.progress-wrap{background:var(--surface2);border-radius:100px;height:6px;overflow:hidden}
+.progress-bar{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--blue),var(--neon));transition:width 0.8s cubic-bezier(0.4,0,0.2,1)}
+
+/* CUSTOMER */
+.track-step{display:flex;align-items:flex-start;gap:1rem;padding:1.25rem 0;position:relative}
+.track-step:not(:last-child)::after{content:'';position:absolute;left:20px;top:60px;bottom:0;width:2px;background:var(--border)}
+.track-dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.875rem;font-weight:700;flex-shrink:0;position:relative;z-index:1}
+.track-dot.done{background:rgba(16,217,138,0.15);color:var(--success);border:2px solid rgba(16,217,138,0.4)}
+.track-dot.active{background:rgba(74,159,255,0.15);color:var(--blue);border:2px solid rgba(74,159,255,0.4);box-shadow:0 0 20px rgba(74,159,255,0.3)}
+.track-dot.pending{background:var(--surface);color:var(--text3);border:2px solid var(--border)}
+
+/* CONTACT */
+.contact-link{display:flex;align-items:center;gap:1rem;padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:var(--transition);text-decoration:none;color:var(--text);cursor:pointer}
+.contact-link:hover{border-color:rgba(74,159,255,0.3);background:var(--surface2);transform:translateX(4px)}
+.contact-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-inner{max-width:1400px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{color:var(--text2);font-size:0.9rem;line-height:1.7;margin:1rem 0;max-width:280px}
+.footer-col h4{font-size:0.875rem;font-weight:700;color:var(--text);margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.05em}
+.footer-col a{display:block;color:var(--text3);font-size:0.875rem;margin-bottom:8px;text-decoration:none;cursor:pointer;transition:var(--transition)}
+.footer-col a:hover{color:var(--blue)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:gap}
+.footer-bottom p{color:var(--text3);font-size:0.8125rem}
+.footer-socials{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);font-size:1rem;text-decoration:none;color:var(--text2)}
+.social-btn:hover{background:rgba(74,159,255,0.1);border-color:rgba(74,159,255,0.3);color:var(--blue)}
+
+/* TESTIMONIAL */
+.testi-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;position:relative}
+.testi-quote{font-size:2rem;color:var(--blue3);line-height:1;margin-bottom:0.75rem}
+.testi-text{color:var(--text2);font-size:0.9375rem;line-height:1.7;margin-bottom:1.25rem}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue3),var(--neon));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.875rem;color:white;flex-shrink:0}
+.stars{color:#FFB830;font-size:0.875rem;letter-spacing:1px;margin-bottom:2px}
+
+/* AUTH */
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:5rem 1rem;padding-top:70px}
+.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);padding:3rem;width:100%;max-width:440px}
+
+/* NOTIFICATIONS */
+.notif-item{display:flex;align-items:flex-start;gap:12px;padding:1rem;border-radius:var(--r);border:1px solid var(--border);background:var(--surface);margin-bottom:8px;transition:var(--transition);cursor:pointer}
+.notif-item:hover{border-color:var(--border2);background:var(--surface2)}
+.notif-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:6px;flex-shrink:0}
+.notif-dot.read{background:var(--text3)}
+
+/* CHAT */
+.chat-bubble{padding:12px 16px;border-radius:16px;max-width:80%;font-size:0.9rem;line-height:1.5;margin-bottom:8px}
+.chat-bubble.user{background:linear-gradient(135deg,var(--blue),var(--neon));color:white;margin-left:auto;border-radius:16px 16px 4px 16px}
+.chat-bubble.admin{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:16px 16px 16px 4px}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .dash-layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;border-right:none;border-bottom:1px solid var(--border);padding:1rem 5%}
+  .dash-content{padding:1.5rem 5%}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .section{padding:70px 5%}
+  .hero-title{font-size:2.25rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:480px){
+  .section{padding:50px 5%}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* GLOW LINE */
+.glow-line{height:1px;background:linear-gradient(90deg,transparent,var(--blue),var(--neon),var(--blue),transparent);opacity:0.4;margin:0}
+
+/* CTA SECTION */
+.cta-section{background:linear-gradient(135deg,rgba(74,159,255,0.06),rgba(0,212,255,0.03));border:1px solid rgba(74,159,255,0.12);border-radius:var(--r3);padding:4rem;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(74,159,255,0.08),transparent);pointer-events:none}
+
+/* SEARCH */
+.search-wrap{position:relative;max-width:400px}
+.search-wrap input{background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:10px 16px 10px 42px;color:var(--text);font-family:var(--font-body);font-size:0.9rem;width:100%;outline:none;transition:var(--transition)}
+.search-wrap input:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(74,159,255,0.08)}
+.search-wrap::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:0.875rem;pointer-events:none}
+
+/* PAGINATION */
+.pagination{display:flex;align-items:center;justify-content:center;gap:6px;padding:1.5rem 0}
+.page-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font-body);font-size:0.875rem;font-weight:500;transition:var(--transition);display:flex;align-items:center;justify-content:center}
+.page-btn:hover{border-color:var(--border2);color:var(--text)}
+.page-btn.active{background:linear-gradient(135deg,var(--blue),var(--neon));border-color:transparent;color:white}
+
+/* INVOICE */
+.invoice-wrap{background:var(--white);color:#111;border-radius:var(--r2);padding:2.5rem;max-width:700px;margin:0 auto}
+.invoice-wrap *{font-family:var(--font-body)}
+
+/* MAP PLACEHOLDER */
+.map-placeholder{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);height:300px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;color:var(--text3);font-size:0.875rem;position:relative;overflow:hidden}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(74,159,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(74,159,255,0.05) 1px,transparent 1px);background-size:30px 30px}
+.map-pin{font-size:2.5rem;position:relative;z-index:1;animation:bounce 2s ease infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* TABS */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:2rem}
+.tab{padding:10px 20px;cursor:pointer;font-size:0.9rem;font-weight:500;color:var(--text2);border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--transition)}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+/* AVATAR */
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue3),var(--neon));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.875rem;color:white;flex-shrink:0}
+
+/* LOADING */
+.loading-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity 0.5s}
+.loading-screen.hidden{opacity:0;pointer-events:none}
+.loader{width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* HIDDEN */
+.hidden{display:none!important}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;animation:fadeIn 0.2s ease}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);padding:2rem;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;width:32px;height:32px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:1.25rem;transition:var(--transition)}
+.modal-close:hover{background:var(--surface3);color:var(--text)}
+</style>
+</head>
+<body>
+
+<!-- LOADING -->
+<div class="loading-screen" id="loadingScreen">
+  <div style="text-align:center">
+    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:white;margin-bottom:16px">HAI<span style="color:#4A9FFF">DEV</span></div>
+    <div class="loader"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- BACK TO TOP -->
+<button id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">H</div>
+      HADZAFA
+    </a>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('layanan')" id="nav-layanan">Layanan</a>
+      <a onclick="showPage('harga')" id="nav-harga">Harga</a>
+      <a onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a>
+      <a onclick="showPage('order')" id="nav-order">Order</a>
+      <a onclick="showPage('kontak')" id="nav-kontak">Kontak</a>
+      <a onclick="showPage('admin-login')" id="nav-admin" class="btn-ghost btn-sm" style="margin-left:8px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:8px;border:1px solid var(--border)">Admin</a>
+      <a onclick="showPage('customer-login')" id="nav-cta" class="nav-cta">Masuk Panel</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobile()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMobile()"> Home</a>
+  <a onclick="showPage('layanan');toggleMobile()"> Layanan</a>
+  <a onclick="showPage('harga');toggleMobile()"> Harga</a>
+  <a onclick="showPage('portfolio');toggleMobile()"> Portfolio</a>
+  <a onclick="showPage('order');toggleMobile()"> Order</a>
+  <a onclick="showPage('kontak');toggleMobile()"> Kontak</a>
+  <a onclick="showPage('admin-login');toggleMobile()"> Admin</a>
+  <a onclick="showPage('customer-login');toggleMobile()">👤 Customer Panel</a>
+</div>
+
+<!-- ========== PAGE: HOME ========== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-mesh"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Website Profesional untuk Bisnis Anda</div>
+      <h1 class="hero-title">Jasa Pembuatan<br><span class="gradient-text">Website Profesional</span></h1>
+      <p class="hero-sub">Kami membangun website modern, cepat, dan elegan yang mengangkat citra bisnis dan personal branding Anda ke level berikutnya.</p>
+      <div class="hero-pills">
+        <span class="hero-pill"> Landing Page</span>
+        <span class="hero-pill"> Company Profile</span>
+        <span class="hero-pill"> Toko Online</span>
+        <span class="hero-pill"> Dashboard</span>
+        <span class="hero-pill"> Portfolio</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="showPage('order')"> Pesan Sekarang</button>
+        <button class="btn btn-secondary" onclick="showPage('harga')"> Lihat Paket</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="float-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <div class="float-dot" style="background:#10D98A"></div>
+          <span style="font-size:0.75rem;color:var(--text3);font-family:'Syne',sans-serif;font-weight:600">PROJECT SELESAI</span>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:white">0+</div>
+        <div style="color:var(--text3);font-size:0.8rem">Website terdeliver</div>
+      </div>
+      <div class="float-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+          <div class="float-dot" style="background:#4A9FFF"></div>
+          <span style="font-size:0.75rem;color:var(--text3);font-family:'Syne',sans-serif;font-weight:600">CLIENT PUAS</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:white">0/5</div>
+          <div style="color:#FFB830;font-size:1rem">★★★★★</div>
+        </div>
+        <div style="color:var(--text3);font-size:0.8rem">Rating rata-rata</div>
+      </div>
+      <div class="float-card">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div class="float-dot" style="background:#FFB830"></div>
+          <span style="font-size:0.75rem;color:var(--text3);font-family:'Syne',sans-serif;font-weight:600">RESPONSE TIME</span>
+        </div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:white">&lt; 1 Jam</div>
+        <div style="color:var(--text3);font-size:0.8rem">Waktu respon admin</div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section style="padding:0 5% 80px">
+    <div style="max-width:1400px;margin:0 auto">
+      <div class="grid grid-4">
+        <div class="stat-card"><div class="stat-number">0+</div><div class="stat-label">Project Selesai</div></div>
+        <div class="stat-card"><div class="stat-number">0+</div><div class="stat-label">Client Puas</div></div>
+        <div class="stat-card"><div class="stat-number">0+</div><div class="stat-label">Tahun Pengalaman</div></div>
+        <div class="stat-card"><div class="stat-number">0★</div><div class="stat-label">Rating Client</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW PROJECT -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-label">PORTOFOLIO</div>
+      <h2 class="section-title">Preview <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Project Terbaru</span></h2>
+      <p class="section-subtitle">Lihat karya-karya terbaik kami yang sudah didelivery ke client</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="portfolio-card" onclick="showPage('portfolio')">
+        <div class="portfolio-thumb">
+          <div class="portfolio-thumb-inner">
+            <div class="portfolio-bar blue"></div>
+            <div class="portfolio-bar sm"></div>
+            <div style="display:flex;gap:6px;width:100%"><div class="portfolio-bar xs" style="height:60px;background:var(--surface);border-radius:6px"></div><div style="flex:1;display:flex;flex-direction:column;gap:4px"><div class="portfolio-bar xs" style="height:8px;margin:0"></div><div class="portfolio-bar" style="height:8px;margin:0"></div></div></div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="badge badge-blue" style="margin-bottom:8px">Landing Page</div>
+          <h3 style="font-size:1rem;color:var(--white);margin-bottom:6px">TechStartup Landing</h3>
+          <div class="portfolio-tags"><span class="tag">React</span><span class="tag">TailwindCSS</span></div>
+        </div>
+      </div>
+      <div class="portfolio-card" onclick="showPage('portfolio')">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,rgba(74,159,255,0.06),var(--surface2))">
+          <div class="portfolio-thumb-inner">
+            <div style="display:flex;gap:4px;width:100%">
+              <div style="flex:1;background:rgba(74,159,255,0.12);border-radius:6px;height:120px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">📊</div>
+              <div style="flex:2;display:flex;flex-direction:column;gap:6px">
+                <div class="portfolio-bar sm blue" style="height:30px;border-radius:6px"></div>
+                <div class="portfolio-bar" style="height:20px;border-radius:6px"></div>
+                <div class="portfolio-bar xs" style="height:20px;border-radius:6px"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="badge badge-purple" style="margin-bottom:8px">Dashboard</div>
+          <h3 style="font-size:1rem;color:var(--white);margin-bottom:6px">Admin Panel Sekolah</h3>
+          <div class="portfolio-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span></div>
+        </div>
+      </div>
+      <div class="portfolio-card" onclick="showPage('portfolio')">
+        <div class="portfolio-thumb" style="background:linear-gradient(135deg,rgba(16,217,138,0.05),var(--surface2))">
+          <div class="portfolio-thumb-inner">
+            <div class="portfolio-bar blue" style="height:12px"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%">
+              <div style="background:rgba(74,159,255,0.08);border-radius:4px;height:60px;display:flex;align-items:center;justify-content:center;font-size:1rem">👕</div>
+              <div style="background:rgba(74,159,255,0.08);border-radius:4px;height:60px;display:flex;align-items:center;justify-content:center;font-size:1rem">👗</div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-info">
+          <div class="badge badge-green" style="margin-bottom:8px">Toko Online</div>
+          <h3 style="font-size:1rem;color:var(--white);margin-bottom:6px">Fashion Store UMKM</h3>
+          <div class="portfolio-tags"><span class="tag">Vue.js</span><span class="tag">Firebase</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem">
+      <button class="btn btn-secondary" onclick="showPage('portfolio')">Lihat Semua Portfolio →</button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="section" style="padding-top:0">
+    <div class="section-header">
+      <div class="section-label">TESTIMONI</div>
+      <h2 class="section-title">Kata <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Client Kami</span></h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="testi-card">
+        <div class="testi-quote"></div>
+        <div class="stars"></div>
+        <p class="testi-text"></p>
+        <div class="testi-author"><div class="testi-avatar"></div><div><div style="font-weight:600;color:var(--white);font-size:0.9rem"></div><div style="font-size:0.8rem;color:var(--text3)"></div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote"></div>
+        <div class="stars"></div>
+        <p class="testi-text"></p>
+        <div class="testi-author"><div class="testi-avatar"></div><div><div style="font-weight:600;color:var(--white);font-size:0.9rem"></div><div style="font-size:0.8rem;color:var(--text3)"></div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote"></div>
+        <div class="stars"></div>
+        <p class="testi-text"></p>
+        <div class="testi-author"><div class="testi-avatar"></div><div><div style="font-weight:600;color:var(--white);font-size:0.9rem"></div><div style="font-size:0.8rem;color:var(--text3)"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section" style="padding-top:0">
+    <div class="cta-section">
+      <div class="section-label">MULAI SEKARANG</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(1.75rem,3vw,2.5rem);color:var(--white);margin:1rem 0">Siap Membangun Website Impian Anda?</h2>
+      <p style="color:var(--text2);max-width:500px;margin:0 auto 2.5rem;line-height:1.7">Konsultasi gratis, estimasi harga transparan, dan garansi revisi sampai puas. Hubungi kami sekarang!</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <button class="btn btn-primary" onclick="showPage('order')">📋 Pesan Sekarang</button>
+        <button class="btn btn-ghost" onclick="window.open('https://wa.me/6281234567890','_blank')">💬 Chat WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-home"></div>
+</div>
+
+<!-- ========== PAGE: LAYANAN ========== -->
+<div class="page" id="page-layanan">
+  <div style="padding-top:70px">
+    <section class="section">
+      <div class="section-header">
+        <div class="section-label">LAYANAN KAMI</div>
+        <h1 class="section-title">Semua <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Solusi Website</span> Anda</h1>
+        <p class="section-subtitle">Dari landing page sederhana hingga sistem enterprise kompleks — kami siap mewujudkannya</p>
+      </div>
+      <div class="grid grid-3" id="layananGrid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+  </div>
+  <div id="footer-layanan"></div>
+</div>
+
+<!-- ========== PAGE: HARGA ========== -->
+<div class="page" id="page-harga">
+  <div style="padding-top:70px">
+    <section class="section">
+      <div class="section-header">
+        <div class="section-label">PAKET HARGA</div>
+        <h1 class="section-title">Pilih <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Paket Terbaik</span></h1>
+        <p class="section-subtitle">Harga transparan tanpa biaya tersembunyi. Mulai dari paket basic hingga premium enterprise.</p>
+      </div>
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="labelBulanan" style="color:var(--white);font-weight:600">Bulanan</span>
+        <div class="toggle" id="pricingToggle" onclick="togglePricing()"><div class="toggle-thumb"></div></div>
+        <span class="toggle-label" id="labelTahunan">Tahunan</span>
+        <span class="discount-badge">Hemat 20%</span>
+      </div>
+      <div class="grid grid-3" id="pricingGrid"></div>
+      <div style="margin-top:3rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;text-align:center">
+        <div style="font-size:1rem;color:var(--text2);margin-bottom:1rem">🎯 Butuh paket custom sesuai kebutuhan?</div>
+        <button class="btn btn-secondary" onclick="showPage('kontak')">Diskusi Custom Project →</button>
+      </div>
+    </section>
+  </div>
+  <div id="footer-harga"></div>
+</div>
+
+<!-- ========== PAGE: PORTFOLIO ========== -->
+<div class="page" id="page-portfolio">
+  <div style="padding-top:70px">
+    <section class="section">
+      <div class="section-header">
+        <div class="section-label">PORTFOLIO</div>
+        <h1 class="section-title">Karya <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Terbaik Kami</span></h1>
+        <p class="section-subtitle">Setiap project dikerjakan dengan penuh dedikasi dan perhatian detail</p>
+      </div>
+      <div class="filter-wrap" id="portfolioFilter"></div>
+      <div class="grid grid-3" id="portfolioGrid"></div>
+      <div class="pagination" id="portfolioPagination"></div>
+    </section>
+  </div>
+  <div id="footer-portfolio"></div>
+</div>
+
+<!-- ========== PAGE: ORDER ========== -->
+<div class="page" id="page-order">
+  <div style="padding-top:70px">
+    <section class="section">
+      <div class="section-header">
+        <div class="section-label">SISTEM PEMESANAN</div>
+        <h1 class="section-title">Order <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Website Anda</span></h1>
+        <p class="section-subtitle">Isi form di bawah dan kami akan segera menghubungi Anda dalam 1 jam</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:2rem;align-items:start" id="orderLayout">
+        <div class="order-section" id="orderForm">
+          <h2 style="font-size:1.25rem;color:var(--white);margin-bottom:1.75rem;font-family:'Syne',sans-serif">Form Pemesanan</h2>
+          <div class="grid grid-2" style="gap:1rem">
+            <div class="form-group"><label class="form-label">Nama Lengkap *</label><input class="form-control" id="ord-nama" placeholder="John Doe"/></div>
+            <div class="form-group"><label class="form-label">Email *</label><input class="form-control" id="ord-email" type="email" placeholder="john@email.com"/></div>
+          </div>
+          <div class="form-group"><label class="form-label">No. WhatsApp *</label><input class="form-control" id="ord-wa" placeholder="0812xxxxxx"/></div>
+          <div class="grid grid-2" style="gap:1rem">
+            <div class="form-group">
+              <label class="form-label">Jenis Website *</label>
+              <select class="form-control" id="ord-jenis" onchange="calcPrice()">
+                <option value="">Pilih jenis website</option>
+                <option value="landing">Landing Page</option>
+                <option value="portfolio">Website Portfolio</option>
+                <option value="company">Company Profile</option>
+                <option value="toko">Toko Online</option>
+                <option value="dashboard">Dashboard Admin</option>
+                <option value="sekolah">Sistem Sekolah</option>
+                <option value="umkm">Website UMKM</option>
+                <option value="custom">Custom Website</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Paket *</label>
+              <select class="form-control" id="ord-paket" onchange="calcPrice()">
+                <option value="">Pilih paket</option>
+                <option value="basic">Basic — Rp 499.000</option>
+                <option value="pro">Pro — Rp 999.000</option>
+                <option value="premium">Premium — Rp 2.499.000</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fitur Tambahan</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="addonGrid">
+              <label style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.875rem;color:var(--text2)"><input type="checkbox" value="5" onchange="calcPrice()"> SEO Optimization (+Rp 200k)</label>
+              <label style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.875rem;color:var(--text2)"><input type="checkbox" value="3" onchange="calcPrice()"> Multi-bahasa (+Rp 150k)</label>
+              <label style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.875rem;color:var(--text2)"><input type="checkbox" value="4" onchange="calcPrice()"> Payment Gateway (+Rp 300k)</label>
+              <label style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.875rem;color:var(--text2)"><input type="checkbox" value="3" onchange="calcPrice()"> WhatsApp Chat (+Rp 100k)</label>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Deadline</label><input class="form-control" id="ord-deadline" type="date"/></div>
+          <div class="form-group"><label class="form-label">Catatan / Brief</label><textarea class="form-control" id="ord-catatan" placeholder="Ceritakan kebutuhan website Anda, referensi desain, warna favorit, dsb..." style="height:120px"></textarea></div>
+          <div class="form-group">
+            <label class="form-label">Upload File (Logo, Referensi, Dokumen)</label>
+            <div class="upload-area" onclick="document.getElementById('fileInput').click()">
+              <div style="font-size:2rem;margin-bottom:8px">📁</div>
+              <div style="color:var(--text2);font-size:0.9rem">Klik atau drag & drop file di sini</div>
+              <div style="color:var(--text3);font-size:0.8rem;margin-top:4px">PNG, JPG, PDF, ZIP maks. 10MB</div>
+              <input type="file" id="fileInput" multiple style="display:none" onchange="handleFileUpload(this)"/>
+            </div>
+            <div id="fileList" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="submitOrder()">📋 Kirim Pesanan</button>
+        </div>
+        <div class="price-calc">
+          <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:1.25rem">💰 Estimasi Harga</div>
+          <div id="priceBreakdown">
+            <div style="text-align:center;padding:2rem;color:var(--text3);font-size:0.9rem">Pilih jenis website dan paket untuk melihat estimasi harga</div>
+          </div>
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="color:var(--text2);font-size:0.875rem;font-weight:500">TOTAL ESTIMASI</span>
+            <div class="price-total" id="priceTotal">Rp 0</div>
+          </div>
+          <div style="margin-top:1.25rem;padding:12px;background:rgba(16,217,138,0.06);border:1px solid rgba(16,217,138,0.15);border-radius:8px">
+            <div style="font-size:0.8125rem;color:var(--success);font-weight:600;margin-bottom:4px">✓ Garansi Revisi</div>
+            <div style="font-size:0.8125rem;color:var(--text3)">Revisi tidak terbatas sampai puas sesuai brief</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="footer-order"></div>
+</div>
+
+<!-- ========== PAGE: ADMIN LOGIN ========== -->
+<div class="page" id="page-admin-login">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--neon));display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem">🔐</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--white)">Admin Login</h2>
+        <p style="color:var(--text3);font-size:0.875rem;margin-top:6px">Masuk ke dashboard admin HAIDEV STUDIO</p>
+      </div>
+      <div class="form-group"><label class="form-label">Email Admin</label><input class="form-control" id="admin-email" value="admin@haidev.id" placeholder="admin@haidev.id"/></div>
+      <div class="form-group"><label class="form-label">Password</label><input class="form-control" id="admin-pass" type="password" value="admin123" placeholder="••••••••"/></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem" onclick="adminLogin()">🔐 Masuk sebagai Admin</button>
+      <div style="text-align:center;margin-top:1.25rem">
+        <span style="color:var(--text3);font-size:0.875rem">Hint: admin@haidev.id / admin123</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE: ADMIN DASHBOARD ========== -->
+<div class="page" id="page-admin">
+  <div class="dash-layout">
+    <div class="sidebar">
+      <div style="padding:0.5rem 12px 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem">
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--white)">HAI<span style="color:var(--blue)">DEV</span></div>
+        <div style="font-size:0.75rem;color:var(--text3);margin-top:2px">Admin Dashboard</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Utama</div>
+        <div class="sidebar-item active" onclick="switchAdminTab('overview')">📊 Overview</div>
+        <div class="sidebar-item" onclick="switchAdminTab('orders')">📋 Pesanan <span style="margin-left:auto;background:var(--warning);color:var(--bg);padding:2px 7px;border-radius:100px;font-size:0.7rem;font-weight:700">5</span></div>
+        <div class="sidebar-item" onclick="switchAdminTab('projects')">🚀 Project</div>
+        <div class="sidebar-item" onclick="switchAdminTab('clients')">👥 Pelanggan</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Keuangan</div>
+        <div class="sidebar-item" onclick="switchAdminTab('invoice')">🧾 Invoice</div>
+        <div class="sidebar-item" onclick="switchAdminTab('transactions')">💳 Transaksi</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Konten</div>
+        <div class="sidebar-item" onclick="switchAdminTab('portfolio')">🎨 Portfolio</div>
+        <div class="sidebar-item" onclick="switchAdminTab('testi')">⭐ Testimoni</div>
+        <div class="sidebar-item" onclick="switchAdminTab('packages')">💎 Paket Harga</div>
+      </div>
+      <div class="sidebar-section" style="margin-top:auto;padding-top:1rem;border-top:1px solid var(--border)">
+        <div class="sidebar-item" onclick="showPage('home')">🏠 Kembali ke Site</div>
+        <div class="sidebar-item" style="color:var(--danger)" onclick="logout()">🚪 Logout</div>
+      </div>
+    </div>
+    <div class="dash-content" id="adminContent">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE: CUSTOMER LOGIN ========== -->
+<div class="page" id="page-customer-login">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div style="text-align:center;margin-bottom:2rem">
+        <div style="width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,rgba(74,159,255,0.2),rgba(0,212,255,0.1));border:1px solid rgba(74,159,255,0.3);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem">👤</div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--white)">Customer Panel</h2>
+        <p style="color:var(--text3);font-size:0.875rem;margin-top:6px">Track progress project dan manage order Anda</p>
+      </div>
+      <div class="tabs" style="margin-bottom:1.5rem">
+        <div class="tab active" id="loginTab" onclick="switchAuthTab('login')">Masuk</div>
+        <div class="tab" id="registerTab" onclick="switchAuthTab('register')">Daftar</div>
+      </div>
+      <div id="loginForm">
+        <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="cust-email" value="client@email.com" placeholder="email@anda.com"/></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-control" id="cust-pass" type="password" value="client123" placeholder="••••••••"/></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="customerLogin()">Masuk ke Panel</button>
+        <div style="text-align:center;margin-top:1rem;color:var(--text3);font-size:0.8125rem">Hint: client@email.com / client123</div>
+      </div>
+      <div id="registerForm" style="display:none">
+        <div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-control" placeholder="Nama Anda"/></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" placeholder="email@anda.com"/></div>
+        <div class="form-group"><label class="form-label">No. WhatsApp</label><input class="form-control" placeholder="0812xxxxxx"/></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-control" type="password" placeholder="min. 8 karakter"/></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="showToast('Akun berhasil dibuat! Silakan login.','success')">Buat Akun</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PAGE: CUSTOMER PANEL ========== -->
+<div class="page" id="page-customer">
+  <div class="dash-layout">
+    <div class="sidebar">
+      <div style="padding:0.5rem 12px 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar" style="width:36px;height:36px;font-size:0.75rem">CL</div>
+          <div><div style="font-size:0.9rem;font-weight:600;color:var(--white)">Client User</div><div style="font-size:0.7rem;color:var(--text3)">client@email.com</div></div>
+        </div>
+      </div>
+      <div class="sidebar-item active" onclick="switchCustomerTab('tracking')">📍 Tracking Project</div>
+      <div class="sidebar-item" onclick="switchCustomerTab('orders')">📋 Riwayat Order</div>
+      <div class="sidebar-item" onclick="switchCustomerTab('files')">📁 File & Download</div>
+      <div class="sidebar-item" onclick="switchCustomerTab('invoice')">🧾 Invoice</div>
+      <div class="sidebar-item" onclick="switchCustomerTab('chat')">💬 Chat Admin <span style="margin-left:auto;background:var(--blue);color:white;padding:2px 7px;border-radius:100px;font-size:0.7rem;font-weight:700">2</span></div>
+      <div class="sidebar-item" onclick="switchCustomerTab('notif')">🔔 Notifikasi</div>
+      <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+        <div class="sidebar-item" onclick="showPage('home')">🏠 Kembali</div>
+        <div class="sidebar-item" style="color:var(--danger)" onclick="logout()">🚪 Logout</div>
+      </div>
+    </div>
+    <div class="dash-content" id="customerContent"></div>
+  </div>
+</div>
+
+<!-- ========== PAGE: KONTAK ========== -->
+<div class="page" id="page-kontak">
+  <div style="padding-top:70px">
+    <section class="section">
+      <div class="section-header">
+        <div class="section-label">HUBUNGI KAMI</div>
+        <h1 class="section-title">Yuk <span style="background:linear-gradient(135deg,var(--blue),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Ngobrol!</span></h1>
+        <p class="section-subtitle">Ada pertanyaan? Konsultasi gratis tanpa batas. Kami siap membantu Anda 7 hari seminggu.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start" id="kontakLayout">
+        <div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.25rem;color:var(--white);margin-bottom:1.5rem">Kirim Pesan</h3>
+          <div class="form-group"><label class="form-label">Nama Lengkap</label><input class="form-control" id="k-nama" placeholder="Nama Anda"/></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="k-email" type="email" placeholder="email@anda.com"/></div>
+          <div class="form-group"><label class="form-label">Pesan</label><textarea class="form-control" id="k-pesan" placeholder="Tulis pesan Anda di sini..." style="height:150px"></textarea></div>
+          <button class="btn btn-primary" onclick="sendKontak()">✉️ Kirim Pesan</button>
+        </div>
+        <div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.25rem;color:var(--white);margin-bottom:1.5rem">Kontak Langsung</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:2rem">
+            <div class="contact-link" onclick="window.open('https://wa.me/6281234567890','_blank')">
+              <div class="contact-icon" style="background:rgba(16,217,138,0.12)">💬</div>
+              <div><div style="font-weight:600;color:var(--white);font-size:0.9rem">WhatsApp</div><div style="font-size:0.8rem;color:var(--text3)">+62 812-3456-7890</div></div>
+            </div>
+            <div class="contact-link">
+              <div class="contact-icon" style="background:rgba(255,80,120,0.12)">📸</div>
+              <div><div style="font-weight:600;color:var(--white);font-size:0.9rem">Instagram</div><div style="font-size:0.8rem;color:var(--text3)">@haidev.studio</div></div>
+            </div>
+            <div class="contact-link">
+              <div class="contact-icon" style="background:rgba(74,159,255,0.12)">✈️</div>
+              <div><div style="font-weight:600;color:var(--white);font-size:0.9rem">Telegram</div><div style="font-size:0.8rem;color:var(--text3)">@haidevstudio</div></div>
+            </div>
+            <div class="contact-link">
+              <div class="contact-icon" style="background:rgba(150,150,150,0.12)">🐙</div>
+              <div><div style="font-weight:600;color:var(--white);font-size:0.9rem">GitHub</div><div style="font-size:0.8rem;color:var(--text3)">github.com/haidev-studio</div></div>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <div class="map-grid"></div>
+            <div class="map-pin">📍</div>
+            <div style="position:relative;z-index:1;text-align:center">
+              <div style="font-weight:600;color:var(--text);margin-bottom:4px">Tanggamus, Lampung, Indonesia</div>
+              <div style="color:var(--text3);font-size:0.8rem">Tersedia Remote & On-site</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="footer-kontak"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay hidden" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- FOOTER TEMPLATE -->
+<template id="footerTemplate">
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:1rem;cursor:pointer" onclick="showPage('home')">
+            <div class="logo-icon">H</div>
+            HAI<span style="color:var(--neon)">DEV</span> STUDIO
+          </div>
+          <p>Membangun Website Modern.</p>
+          <div class="footer-socials" style="margin-top:1rem">
+            <a class="social-btn">What</a>
+            <a class="social-btn">IG</a>
+            <a class="social-btn">TG</a>
+            <a class="social-btn">GH</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <a onclick="showPage('layanan')">Landing Page</a>
+          <a onclick="showPage('layanan')">Toko Online</a>
+          <a onclick="showPage('layanan')">Company Profile</a>
+          <a onclick="showPage('layanan')">Dashboard Admin</a>
+          <a onclick="showPage('layanan')">Custom Website</a>
+        </div>
+        <div class="footer-col">
+          <h4>Perusahaan</h4>
+          <a onclick="showPage('home')">Tentang Kami</a>
+          <a onclick="showPage('portfolio')">Portfolio</a>
+          <a onclick="showPage('harga')">Harga</a>
+          <a onclick="showPage('kontak')">Kontak</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a onclick="showPage('order')">Cara Order</a>
+          <a onclick="showPage('customer-login')">Customer Panel</a>
+          <a>FAQ</a>
+          <a>Privacy Policy</a>
+          <a>Terms of Service</a>
+        </div>
+      </div>
+      <div class="glow-line"></div>
+      <div class="footer-bottom" style="margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem">
+        <p>© 2026 HAIDEV STUDIO. All rights reserved. Made with ❤️ in Lampung, Indonesia.</p>
+        <p style="color:var(--text3);font-size:0.8rem">Powered by React + TypeScript + TailwindCSS</p>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<script>
+// ============ DATA ============
+const layananData=[
+  {icon:'🚀',name:'Landing Page',price:'Rp 499.000',desc:'Halaman promosi produk/jasa yang mengkonversi pengunjung menjadi pelanggan.',features:['Desain Premium 1 Halaman','Form Lead/Kontak','Mobile Responsive','SEO Basic','Loading Cepat','Hosting 1 Tahun']},
+  {icon:'🎨',name:'Website Portfolio',price:'Rp 599.000',desc:'Tampilkan karya dan pengalaman Anda secara profesional untuk menarik klien.',features:['3-5 Halaman','Gallery Proyek','Halaman About','Form Kontak','Blog (opsional)','Domain Custom']},
+  {icon:'🏢',name:'Company Profile',price:'Rp 899.000',desc:'Website perusahaan profesional yang membangun kepercayaan dan citra bisnis.',features:['5-8 Halaman','Profil Lengkap','Tim & Struktur','Layanan & Produk','Galeri & Berita','Multi-bahasa']},
+  {icon:'🛍️',name:'Toko Online',price:'Rp 1.499.000',desc:'Platform belanja online lengkap dengan keranjang, checkout, dan payment gateway.',features:['Katalog Produk','Keranjang Belanja','Payment Gateway','Admin Panel','Manajemen Stok','Laporan Penjualan']},
+  {icon:'📊',name:'Dashboard Admin',price:'Rp 1.999.000',desc:'Panel admin custom yang powerful untuk mengelola data dan operasional bisnis.',features:['Custom Module','Grafik & Statistik','Manajemen User','Export Data','Role & Permission','Responsive Design']},
+  {icon:'🏫',name:'Sistem Sekolah',price:'Rp 2.499.000',desc:'Sistem informasi sekolah lengkap untuk manajemen siswa, guru, dan akademik.',features:['Manajemen Siswa','Absensi Digital','Nilai & Rapor','Jadwal Pelajaran','Info Sekolah','Portal Orang Tua']},
+  {icon:'🏪',name:'Website UMKM',price:'Rp 399.000',desc:'Website sederhana nan profesional untuk mengangkat bisnis UMKM ke digital.',features:['3 Halaman Utama','Info Produk/Jasa','Kontak WhatsApp','Google Maps','Social Media Link','Mobile Friendly']},
+  {icon:'⚙️',name:'Custom Website',price:'Custom',desc:'Solusi website unik sesuai kebutuhan spesifik bisnis atau proyek Anda.',features:['Requirement Analysis','Desain Unik Custom','Fitur Sesuai Brief','Integrasi API','Testing QA','Support 3 Bulan']}
+];
+
+const portfolioData=[
+  {cat:'landing',name:'TechStartup Landing Page',tech:['React','TailwindCSS','Framer Motion'],emoji:'🚀',color:'#1E4080'},
+  {cat:'ecommerce',name:'Fashion Store Online',tech:['Vue.js','Firebase','Stripe'],emoji:'👕',color:'#1A3A50'},
+  {cat:'dashboard',name:'Admin Panel Sekolah',tech:['Next.js','TypeScript','PostgreSQL'],emoji:'📊',color:'#1E2A50'},
+  {cat:'portfolio',name:'Photographer Portfolio',tech:['Nuxt.js','Cloudinary','GSAP'],emoji:'📷',color:'#2A1E50'},
+  {cat:'landing',name:'Restaurant Landing Page',tech:['React','Styled Components'],emoji:'🍽️',color:'#3A1E20'},
+  {cat:'ecommerce',name:'Elektronik Shop',tech:['Next.js','Supabase','Midtrans'],emoji:'💻',color:'#1A3020'},
+  {cat:'dashboard',name:'HR Management System',tech:['React','Node.js','MySQL'],emoji:'👥',color:'#2A2A1E'},
+  {cat:'portfolio',name:'UI/UX Designer Portfolio',tech:['React','Framer Motion','Three.js'],emoji:'🎨',color:'#1E3A30'},
+  {cat:'landing',name:'SaaS Product Landing',tech:['Next.js','TypeScript','Vercel'],emoji:'⚡',color:'#1E3050'},
+];
+
+const ordersData=[
+  {id:'INV-001',client:'Ahmad Rizki',service:'Landing Page',paket:'Pro',status:'done',total:1199000,date:'2026-05-10'},
+  {id:'INV-002',client:'Dewi Sartika',service:'Sistem Sekolah',paket:'Premium',status:'process',total:2499000,date:'2026-05-15'},
+  {id:'INV-003',client:'Budi Irawan',service:'Company Profile',paket:'Pro',status:'process',total:1099000,date:'2026-05-18'},
+  {id:'INV-004',client:'Sari Dewi',service:'Toko Online',paket:'Premium',status:'pending',total:2799000,date:'2026-05-20'},
+  {id:'INV-005',client:'Rahman Ali',service:'Portfolio',paket:'Basic',status:'pending',total:599000,date:'2026-05-21'},
+];
+
+let pricingAnnual=false;
+let adminTab='overview';
+let customerTab='tracking';
+let portfolioFilter='all';
+let portfolioPage=1;
+const ITEMS_PER_PAGE=6;
+
+const pricingPlans=[
+  {name:'Basic',icon:'🌱',color:'',monthly:499000,features:[
+    {t:'Jumlah Halaman',v:'1-3 Halaman',ok:true},
+    {t:'Hosting',v:'1 Tahun',ok:true},
+    {t:'Domain .com',v:'.site / .my.id',ok:true},
+    {t:'Revisi',v:'3x Revisi',ok:true},
+    {t:'SEO Basic',v:'',ok:true},
+    {t:'Maintenance',v:'1 Bulan',ok:true},
+    {t:'Admin Panel',v:'',ok:false},
+    {t:'SSL Certificate',v:'',ok:true},
+    {t:'WhatsApp Chat',v:'',ok:false},
+  ]},
+  {name:'Pro',icon:'⚡',color:'featured',monthly:999000,features:[
+    {t:'Jumlah Halaman',v:'5-10 Halaman',ok:true},
+    {t:'Hosting',v:'1 Tahun Premium',ok:true},
+    {t:'Domain .com',v:'.com',ok:true},
+    {t:'Revisi',v:'Unlimited',ok:true},
+    {t:'SEO Optimized',v:'',ok:true},
+    {t:'Maintenance',v:'3 Bulan',ok:true},
+    {t:'Admin Panel',v:'Basic',ok:true},
+    {t:'SSL Certificate',v:'',ok:true},
+    {t:'WhatsApp Chat',v:'',ok:true},
+  ]},
+  {name:'Premium',icon:'👑',color:'',monthly:2499000,features:[
+    {t:'Jumlah Halaman',v:'Unlimited',ok:true},
+    {t:'Hosting',v:'1 Tahun Cloud',ok:true},
+    {t:'Domain .com',v:'.com + Sub',ok:true},
+    {t:'Revisi',v:'Unlimited',ok:true},
+    {t:'SEO Advanced',v:'',ok:true},
+    {t:'Maintenance',v:'6 Bulan',ok:true},
+    {t:'Admin Panel',v:'Full Custom',ok:true},
+    {t:'SSL Certificate',v:'',ok:true},
+    {t:'WhatsApp Chat',v:'',ok:true},
+  ]},
+];
+
+// ============ UTILS ============
+function formatRp(n){return'Rp '+n.toLocaleString('id-ID')}
+function showToast(msg,type='info'){
+  const c=document.getElementById('toastContainer');
+  const d=document.createElement('div');
+  const icons={success:'✅',error:'❌',info:'ℹ️'};
+  d.className=`toast toast-${type}`;
+  d.innerHTML=`<span>${icons[type]||icons.info}</span><span>${msg}</span>`;
+  c.appendChild(d);
+  setTimeout(()=>d.remove(),3500);
+}
+function showModal(html){
+  document.getElementById('modalContent').innerHTML=html;
+  document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal(e){
+  if(!e||e.target===document.getElementById('modal'))document.getElementById('modal').classList.add('hidden');
+}
+function openModal(){document.getElementById('modal').classList.remove('hidden');}
+
+// ============ NAV ============
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  const n=document.getElementById('nav-'+p);
+  if(n)n.classList.add('active');
+  window.scrollTo({top:0,behavior:'instant'});
+  initPage(p);
+}
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function initPage(p){
+  const footerTpl=document.getElementById('footerTemplate').innerHTML;
+  const fd=document.getElementById('footer-'+p);
+  if(fd&&!fd.innerHTML.trim())fd.innerHTML=footerTpl;
+  if(p==='layanan')renderLayanan();
+  if(p==='harga')renderPricing();
+  if(p==='portfolio'){renderPortfolioFilter();renderPortfolio();}
+  if(p==='admin')renderAdminContent();
+  if(p==='customer')renderCustomerContent();
+}
+
+// ============ AUTH ============
+function adminLogin(){
+  const e=document.getElementById('admin-email').value;
+  const p=document.getElementById('admin-pass').value;
+  if(e==='admin@haidev.id'&&p==='admin123'){showToast('Berhasil masuk sebagai Admin!','success');showPage('admin');}
+  else showToast('Email atau password salah!','error');
+}
+function customerLogin(){
+  const e=document.getElementById('cust-email').value;
+  const p=document.getElementById('cust-pass').value;
+  if(e==='client@email.com'&&p==='client123'){showToast('Selamat datang, Client!','success');showPage('customer');}
+  else showToast('Email atau password salah!','error');
+}
+function logout(){showToast('Berhasil logout','info');showPage('home');}
+function switchAuthTab(t){
+  document.querySelectorAll('#page-customer-login .tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById(t+'Tab').classList.add('active');
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=t==='register'?'block':'none';
+}
+
+// ============ LAYANAN ============
+function renderLayanan(){
+  document.getElementById('layananGrid').innerHTML=layananData.map(s=>`
+  <div class="service-card">
+    <div class="service-icon">${s.icon}</div>
+    <h3 style="font-family:'Syne',sans-serif;font-size:1.125rem;color:var(--white);margin-bottom:8px">${s.name}</h3>
+    <div class="service-price">${s.price}<span> / project</span></div>
+    <p style="color:var(--text2);font-size:0.875rem;margin-bottom:1.25rem;line-height:1.6">${s.desc}</p>
+    ${s.features.map(f=>`<div class="service-feature">${f}</div>`).join('')}
+    <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;margin-top:1.25rem" onclick="showPage('order');showToast('Pilih layanan ${s.name} di form order!','info')">📋 Pesan Sekarang</button>
+  </div>`).join('');
+}
+
+// ============ PRICING ============
+function togglePricing(){
+  pricingAnnual=!pricingAnnual;
+  const t=document.getElementById('pricingToggle');
+  const lb=document.getElementById('labelBulanan');
+  const lt=document.getElementById('labelTahunan');
+  if(pricingAnnual){t.classList.add('on');lt.classList.add('active','toggle-label');lt.style.color='var(--white)';lb.style.color='var(--text2)';}
+  else{t.classList.remove('on');lb.style.color='var(--white)';lt.style.color='var(--text2)';}
+  renderPricing();
+}
+function renderPricing(){
+  document.getElementById('pricingGrid').innerHTML=pricingPlans.map((p,i)=>{
+    const price=pricingAnnual?Math.round(p.monthly*12*0.8):p.monthly;
+    const per=pricingAnnual?'/tahun':'/project';
+    return`<div class="pricing-card ${p.color}">
+      ${p.color==='featured'?'<div class="pricing-popular">⭐ Terpopuler</div>':''}
+      <div style="font-size:1.5rem;margin-bottom:8px">${p.icon}</div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.25rem;color:var(--white)">${p.name}</h3>
+      <div class="pricing-price"><sup>Rp</sup>${price.toLocaleString('id-ID')}<sub>${per}</sub></div>
+      ${pricingAnnual?`<div style="color:var(--success);font-size:0.8rem;margin-bottom:1rem">🎉 Hemat ${formatRp(Math.round(p.monthly*12*0.2))}</div>`:'<div style="height:1.75rem"></div>'}
+      <div style="margin-bottom:1.5rem">
+        ${p.features.map(f=>`<div class="pricing-feature">
+          <div class="${f.ok?'check':'cross'}">${f.ok?'✓':'✕'}</div>
+          <span style="color:${f.ok?'var(--text)':'var(--text3)'}">${f.t}${f.v?` <span style="color:var(--blue2);font-weight:600">${f.v}</span>`:''}</span>
+        </div>`).join('')}
+      </div>
+      <button class="btn ${p.color==='featured'?'btn-primary':'btn-secondary'}" style="width:100%;justify-content:center" onclick="showPage('order');showToast('Paket ${p.name} dipilih!','info')">Pilih Paket ${p.name}</button>
+    </div>`;
+  }).join('');
+}
+
+// ============ PORTFOLIO ============
+function renderPortfolioFilter(){
+  const cats=['all','landing','ecommerce','dashboard','portfolio'];
+  const labels={all:'🌟 All',landing:'🚀 Landing Page',ecommerce:'🛍️ Ecommerce',dashboard:'📊 Dashboard',portfolio:'🎨 Portfolio'};
+  document.getElementById('portfolioFilter').innerHTML=cats.map(c=>`<button class="filter-btn ${c===portfolioFilter?'active':''}" onclick="setPortfolioFilter('${c}')">${labels[c]}</button>`).join('');
+}
+function setPortfolioFilter(f){
+  portfolioFilter=f;portfolioPage=1;
+  renderPortfolioFilter();renderPortfolio();
+}
+function renderPortfolio(){
+  const filtered=portfolioData.filter(p=>portfolioFilter==='all'||p.cat===portfolioFilter);
+  const total=Math.ceil(filtered.length/ITEMS_PER_PAGE);
+  const sliced=filtered.slice((portfolioPage-1)*ITEMS_PER_PAGE,portfolioPage*ITEMS_PER_PAGE);
+  document.getElementById('portfolioGrid').innerHTML=sliced.map(p=>`
+  <div class="portfolio-card">
+    <div class="portfolio-thumb" style="background:linear-gradient(135deg,${p.color},var(--surface2))">
+      <div class="portfolio-thumb-inner">
+        <div class="portfolio-bar blue"></div>
+        <div style="display:flex;align-items:center;justify-content:center;flex:1;font-size:2.5rem">${p.emoji}</div>
+      </div>
+      <div class="portfolio-overlay">
+        <button class="btn btn-primary btn-sm" onclick="showToast('Demo project: ${p.name}','info')">🔗 Demo</button>
+        <button class="btn btn-ghost btn-sm" onclick="showPortfolioDetail('${p.name}')">👁 Detail</button>
+      </div>
+    </div>
+    <div class="portfolio-info">
+      <h3 style="font-size:1rem;color:var(--white);margin-bottom:6px">${p.name}</h3>
+      <div class="portfolio-tags">${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+  </div>`).join('');
+  // Pagination
+  let pg='';
+  for(let i=1;i<=total;i++)pg+=`<button class="page-btn ${i===portfolioPage?'active':''}" onclick="portfolioPage=${i};renderPortfolio()">${i}</button>`;
+  document.getElementById('portfolioPagination').innerHTML=`
+    <button class="page-btn" onclick="if(portfolioPage>1){portfolioPage--;renderPortfolio()}">‹</button>
+    ${pg}
+    <button class="page-btn" onclick="if(portfolioPage<${total}){portfolioPage++;renderPortfolio()}">›</button>`;
+}
+function showPortfolioDetail(name){
+  const p=portfolioData.find(x=>x.name===name);
+  if(!p)return;
+  showModal(`
+    <div style="text-align:center;font-size:4rem;margin-bottom:1rem">${p.emoji}</div>
+    <h2 style="font-family:'Syne',sans-serif;font-size:1.5rem;color:var(--white);margin-bottom:8px">${p.name}</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:1.5rem">${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <p style="color:var(--text2);line-height:1.7;margin-bottom:1.5rem">Project ini dikerjakan dengan standar kode tertinggi menggunakan teknologi modern. Desain responsif, performa optimal, dan UX yang intuitif.</p>
+    <div style="display:flex;gap:12px;justify-content:center">
+      <button class="btn btn-primary btn-sm" onclick="showToast('Membuka demo...','info')">🔗 Lihat Demo</button>
+      <button class="btn btn-secondary btn-sm" onclick="showPage('order')">📋 Order Serupa</button>
+    </div>`);
+}
+
+// ============ ORDER ============
+const basePrices={landing:499000,portfolio:599000,company:899000,toko:1499000,dashboard:1999000,sekolah:2499000,umkm:399000,custom:1000000};
+const paketMult={basic:1,pro:2,premium:5};
+function calcPrice(){
+  const jenis=document.getElementById('ord-jenis').value;
+  const paket=document.getElementById('ord-paket').value;
+  const addons=Array.from(document.querySelectorAll('#addonGrid input:checked')).reduce((s,el)=>s+parseInt(el.value)*100000,0);
+  if(!jenis||!paket){document.getElementById('priceBreakdown').innerHTML='<div style="text-align:center;padding:2rem;color:var(--text3);font-size:0.9rem">Pilih jenis website dan paket untuk melihat estimasi harga</div>';document.getElementById('priceTotal').textContent='Rp 0';return;}
+  const base=basePrices[jenis]||1000000;
+  const mult=paketMult[paket]||1;
+  const sub=Math.round(base*mult*0.6);
+  const total=sub+addons;
+  document.getElementById('priceBreakdown').innerHTML=`
+    <div class="price-row"><span style="color:var(--text2);font-size:0.875rem">Harga Dasar</span><span style="font-weight:600;color:var(--text)">${formatRp(sub)}</span></div>
+    ${addons>0?`<div class="price-row"><span style="color:var(--text2);font-size:0.875rem">Addon</span><span style="font-weight:600;color:var(--blue)">${formatRp(addons)}</span></div>`:''}`;
+  document.getElementById('priceTotal').textContent=formatRp(total);
+}
+function handleFileUpload(input){
+  const fl=document.getElementById('fileList');
+  Array.from(input.files).forEach(f=>{
+    const tag=document.createElement('div');
+    tag.className='tag';tag.innerHTML=`📄 ${f.name}`;
+    fl.appendChild(tag);
+  });
+}
+function submitOrder(){
+  const nama=document.getElementById('ord-nama').value;
+  const email=document.getElementById('ord-email').value;
+  const wa=document.getElementById('ord-wa').value;
+  if(!nama||!email||!wa){showToast('Lengkapi data nama, email, dan WhatsApp!','error');return;}
+  showToast('✅ Pesanan berhasil dikirim! Kami akan menghubungi Anda dalam 1 jam.','success');
+}
+
+// ============ ADMIN DASHBOARD ============
+function switchAdminTab(t){
+  adminTab=t;
+  document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));
+  event.target.classList.add('active');
+  renderAdminContent();
+}
+function renderAdminContent(){
+  const el=document.getElementById('adminContent');
+  if(adminTab==='overview')el.innerHTML=renderAdminOverview();
+  else if(adminTab==='orders')el.innerHTML=renderAdminOrders();
+  else if(adminTab==='projects')el.innerHTML=renderAdminProjects();
+  else if(adminTab==='clients')el.innerHTML=renderAdminClients();
+  else if(adminTab==='invoice')el.innerHTML=renderAdminInvoice();
+  else if(adminTab==='transactions')el.innerHTML=renderAdminTransactions();
+  else if(adminTab==='portfolio')el.innerHTML=renderAdminPortfolio();
+  else if(adminTab==='testi')el.innerHTML=renderAdminTesti();
+  else if(adminTab==='packages')el.innerHTML=renderAdminPackages();
+  else el.innerHTML=`<div class="dash-header"><h1 class="dash-title">🚧 Coming Soon</h1></div><p style="color:var(--text2)">Fitur ini sedang dalam pengembangan.</p>`;
+}
+function renderAdminOverview(){
+  const barData=[45,60,35,80,65,90,75,55,70,85,95,88];
+  const months=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const maxVal=Math.max(...barData);
+  return`<div class="dash-header">
+    <div><div class="dash-title">📊 Overview Dashboard</div><div style="color:var(--text3);font-size:0.875rem;margin-top:4px">Hai, Admin HAIDEV STUDIO! 👋</div></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div class="search-wrap"><input placeholder="Cari..."/></div>
+      <button class="btn btn-primary btn-sm" onclick="showToast('Laporan berhasil diexport!','success')">📥 Export PDF</button>
+    </div>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-label">Total Pendapatan</div><div class="metric-value">Rp 48,2M</div><div class="metric-change up">↑ 23% bulan ini</div></div>
+    <div class="metric-card"><div class="metric-label">Pesanan Baru</div><div class="metric-value">5</div><div class="metric-change up">↑ 3 hari ini</div></div>
+    <div class="metric-card"><div class="metric-label">Project Aktif</div><div class="metric-value">8</div><div class="metric-change" style="color:var(--text3)">3 hampir selesai</div></div>
+    <div class="metric-card"><div class="metric-label">Total Client</div><div class="metric-value">98</div><div class="metric-change up">↑ 12 bulan ini</div></div>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;margin-bottom:1.5rem">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white)">📈 Grafik Pendapatan 2026</div>
+      <div class="badge badge-green">Total: Rp 48,2M</div>
+    </div>
+    <div class="chart-bars">
+      ${barData.map((v,i)=>`<div class="chart-bar-wrap">
+        <div class="chart-bar" style="height:${Math.round(v/maxVal*100)}%">
+          <div class="chart-tooltip">${formatRp(v*500000)}</div>
+        </div>
+        <div class="chart-bar-label">${months[i]}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="table-wrap">
+    <div class="table-head"><div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white)">Pesanan Terbaru</div><button class="btn btn-ghost btn-sm" onclick="switchAdminTab('orders')">Lihat Semua →</button></div>
+    <table><thead><tr><th>ID</th><th>Client</th><th>Layanan</th><th>Status</th><th>Total</th></tr></thead>
+    <tbody>${ordersData.slice(0,4).map(o=>`<tr>
+      <td><code style="color:var(--blue2);font-size:0.8rem">${o.id}</code></td>
+      <td>${o.client}</td><td>${o.service}</td>
+      <td><span class="status status-${o.status}">${{done:'Selesai',process:'Diproses',pending:'Pending'}[o.status]}</span></td>
+      <td style="color:var(--white);font-weight:600">${formatRp(o.total)}</td>
+    </tr>`).join('')}</tbody></table>
+  </div>`;
+}
+function renderAdminOrders(){
+  return`<div class="dash-header">
+    <div class="dash-title">📋 Kelola Pesanan</div>
+    <div style="display:flex;gap:8px"><div class="search-wrap"><input placeholder="Cari pesanan..."/></div>
+    <button class="btn btn-primary btn-sm" onclick="showToast('Export berhasil!','success')">📥 Export</button></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap">
+    ${['Semua','Pending','Diproses','Selesai'].map(s=>`<button class="filter-btn ${s==='Semua'?'active':''}" onclick="this.parentElement.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active')">${s}</button>`).join('')}
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Invoice</th><th>Client</th><th>Layanan</th><th>Paket</th><th>Status</th><th>Total</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+    <tbody>${ordersData.map(o=>`<tr>
+      <td><code style="color:var(--blue2);font-size:0.8rem">${o.id}</code></td>
+      <td>${o.client}</td><td>${o.service}</td><td><span class="badge badge-blue">${o.paket}</span></td>
+      <td><span class="status status-${o.status}">${{done:'Selesai',process:'Diproses',pending:'Pending',cancel:'Dibatal'}[o.status]}</span></td>
+      <td style="color:var(--white);font-weight:600">${formatRp(o.total)}</td>
+      <td style="color:var(--text3);font-size:0.8rem">${o.date}</td>
+      <td><div style="display:flex;gap:4px">
+        <button class="btn btn-success" style="padding:4px 10px;font-size:0.75rem" onclick="showToast('Status diupdate!','success')">Update</button>
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:0.75rem" onclick="showInvoice('${o.id}','${o.client}',${o.total})">Invoice</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>
+  <div class="pagination">${[1,2,3].map(i=>`<button class="page-btn ${i===1?'active':''}">${i}</button>`).join('')}</div>`;
+}
+function renderAdminProjects(){
+  const projects=[
+    {name:'Fashion Store Online',client:'Ahmad Rizki',progress:95,status:'done'},
+    {name:'Sistem Sekolah SDN 5',client:'Dewi Sartika',progress:60,status:'process'},
+    {name:'Company Profile TechCo',client:'Budi Irawan',progress:40,status:'process'},
+    {name:'Landing Page UMKM',client:'Sari Dewi',progress:10,status:'pending'},
+  ];
+  return`<div class="dash-header"><div class="dash-title">🚀 Kelola Project</div>
+    <button class="btn btn-primary btn-sm" onclick="showToast('Fitur tambah project aktif!','info')">+ Tambah Project</button>
+  </div>
+  <div class="grid grid-2">
+    ${projects.map(p=>`<div class="card">
+      <div style="display:flex;align-items:start;justify-content:space-between;margin-bottom:1rem">
+        <div><h3 style="font-size:1rem;color:var(--white);margin-bottom:4px">${p.name}</h3><div style="font-size:0.8rem;color:var(--text3)">${p.client}</div></div>
+        <span class="status status-${p.status}">${{done:'Selesai',process:'Diproses',pending:'Pending'}[p.status]}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:0.8rem;color:var(--text2)">Progress</span>
+        <span style="font-size:0.8rem;font-weight:700;color:var(--blue)">${p.progress}%</span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" style="width:${p.progress}%"></div></div>
+      <div style="display:flex;gap:6px;margin-top:1rem">
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Membuka detail project...','info')">Detail</button>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Update progress berhasil!','success')">Update Progress</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+function renderAdminClients(){
+  const clients=[
+    {name:'Ahmad Rizki',email:'ahmad@email.com',orders:3,total:3200000},
+    {name:'Dewi Sartika',email:'dewi@sekolah.sch.id',orders:1,total:2499000},
+    {name:'Budi Irawan',email:'budi@techco.com',orders:2,total:2100000},
+    {name:'Sari Dewi',email:'sari@umkm.com',orders:1,total:799000},
+  ];
+  return`<div class="dash-header"><div class="dash-title">👥 Kelola Pelanggan</div>
+    <div class="search-wrap"><input placeholder="Cari pelanggan..."/></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Nama</th><th>Email</th><th>Total Order</th><th>Total Bayar</th><th>Aksi</th></tr></thead>
+    <tbody>${clients.map(c=>`<tr>
+      <td><div style="display:flex;align-items:center;gap:10px"><div class="avatar" style="width:32px;height:32px;font-size:0.7rem">${c.name.split(' ').map(x=>x[0]).join('')}</div>${c.name}</div></td>
+      <td style="color:var(--text2)">${c.email}</td>
+      <td><span class="badge badge-blue">${c.orders} order</span></td>
+      <td style="color:var(--white);font-weight:600">${formatRp(c.total)}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="showToast('Detail client ${c.name}','info')">Detail</button></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+function showInvoice(id,client,total){
+  showModal(`<div style="background:white;color:#111;border-radius:12px;padding:2rem">
+    <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;align-items:start">
+      <div><div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:#1a1a2e">HAIDEV STUDIO</div><div style="font-size:0.75rem;color:#666;margin-top:4px">Bandar Lampung, Indonesia</div></div>
+      <div style="text-align:right"><div style="font-size:1.25rem;font-weight:700;color:#3A7FF5">${id}</div><div style="font-size:0.75rem;color:#888">${new Date().toLocaleDateString('id-ID')}</div></div>
+    </div>
+    <div style="background:#f8fafc;border-radius:8px;padding:1rem;margin-bottom:1.5rem">
+      <div style="font-size:0.75rem;color:#888;margin-bottom:4px">TAGIHAN UNTUK</div>
+      <div style="font-weight:600;color:#111">${client}</div>
+    </div>
+    <div style="border-top:1px solid #eee;padding-top:1rem">
+      <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.9rem"><span style="color:#555">Jasa Pembuatan Website</span><span style="font-weight:600">${formatRp(Math.round(total*0.8))}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:0.9rem"><span style="color:#555">PPN 11%</span><span>${formatRp(Math.round(total*0.1))}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-top:2px solid #eee;margin-top:8px"><span style="font-weight:700;font-size:1rem">TOTAL</span><span style="font-weight:800;font-size:1.25rem;color:#3A7FF5">${formatRp(total)}</span></div>
+    </div>
+    <button style="width:100%;padding:12px;background:linear-gradient(135deg,#3A7FF5,#00B8E0);color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:0.9rem;margin-top:1rem" onclick="showToast('Invoice PDF berhasil didownload!','success')">📥 Download PDF Invoice</button>
+  </div>`);
+}
+function renderAdminInvoice(){
+  return`<div class="dash-header"><div class="dash-title">🧾 Kelola Invoice</div><button class="btn btn-primary btn-sm" onclick="showToast('Invoice baru dibuat!','success')">+ Buat Invoice</button></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Invoice ID</th><th>Client</th><th>Total</th><th>Status Bayar</th><th>Tanggal</th><th>Aksi</th></tr></thead>
+    <tbody>${ordersData.map(o=>`<tr>
+      <td><code style="color:var(--blue2)">${o.id}</code></td>
+      <td>${o.client}</td>
+      <td style="color:var(--white);font-weight:600">${formatRp(o.total)}</td>
+      <td><span class="status ${o.status==='done'?'status-done':o.status==='process'?'status-process':'status-pending'}">${o.status==='done'?'Lunas':o.status==='process'?'DP Diterima':'Belum Bayar'}</span></td>
+      <td style="color:var(--text3);font-size:0.8rem">${o.date}</td>
+      <td><button class="btn btn-ghost btn-sm" onclick="showInvoice('${o.id}','${o.client}',${o.total})">🧾 Lihat</button></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+function renderAdminTransactions(){
+  return`<div class="dash-header"><div class="dash-title">💳 Riwayat Transaksi</div></div>
+  <div class="metrics-grid">
+    <div class="metric-card"><div class="metric-label">Total Bulan Ini</div><div class="metric-value">Rp 8,9M</div><div class="metric-change up">↑ 18%</div></div>
+    <div class="metric-card"><div class="metric-label">Lunas</div><div class="metric-value">12</div><div class="metric-change up">Transaksi</div></div>
+    <div class="metric-card"><div class="metric-label">Pending</div><div class="metric-value">3</div><div class="metric-change" style="color:var(--warning)">Menunggu</div></div>
+  </div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Client</th><th>Layanan</th><th>Jumlah</th><th>Metode</th><th>Status</th></tr></thead>
+    <tbody>${ordersData.map(o=>`<tr>
+      <td><code style="color:var(--blue2);font-size:0.8rem">${o.id}</code></td>
+      <td>${o.client}</td><td>${o.service}</td>
+      <td style="color:var(--white);font-weight:600">${formatRp(o.total)}</td>
+      <td><span class="badge badge-blue">Transfer Bank</span></td>
+      <td><span class="status status-${o.status==='done'?'done':o.status==='process'?'process':'pending'}">${o.status==='done'?'Lunas':o.status==='process'?'DP':' Pending'}</span></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+function renderAdminPortfolio(){
+  return`<div class="dash-header"><div class="dash-title">🎨 Upload Portfolio</div><button class="btn btn-primary btn-sm" onclick="showToast('Form tambah portfolio terbuka!','info')">+ Tambah Portfolio</button></div>
+  <div class="grid grid-3">
+    ${portfolioData.slice(0,6).map(p=>`<div class="card" style="cursor:pointer">
+      <div style="font-size:2.5rem;margin-bottom:12px;text-align:center;padding:1rem;background:var(--surface2);border-radius:8px">${p.emoji}</div>
+      <h3 style="font-size:0.9rem;color:var(--white);margin-bottom:6px">${p.name}</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px">${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="showToast('Edit portfolio!','info')">Edit</button>
+        <button class="btn btn-danger btn-sm" onclick="showToast('Portfolio dihapus!','error')">🗑</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+function renderAdminTesti(){
+  return`<div class="dash-header"><div class="dash-title">⭐ Kelola Testimoni</div><button class="btn btn-primary btn-sm">+ Tambah</button></div>
+  <div class="grid grid-2">
+    ${[
+      {name:'Ahmad Rizki',text:'Website bisnis saya sangat profesional!',rating:5,status:'published'},
+      {name:'Dewi Sartika',text:'Dashboard sekolah sangat memudahkan!',rating:5,status:'published'},
+      {name:'Budi Irawan',text:'Tim sangat responsif dan berkualitas!',rating:5,status:'pending'},
+    ].map(t=>`<div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:8px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="avatar" style="width:36px;height:36px;font-size:0.75rem">${t.name.split(' ').map(x=>x[0]).join('')}</div>
+          <div><div style="font-weight:600;color:var(--white);font-size:0.875rem">${t.name}</div><div style="color:#FFB830;font-size:0.75rem">${'★'.repeat(t.rating)}</div></div>
+        </div>
+        <span class="status ${t.status==='published'?'status-done':'status-pending'}">${t.status==='published'?'Publik':'Pending'}</span>
+      </div>
+      <p style="color:var(--text2);font-size:0.875rem;line-height:1.6">"${t.text}"</p>
+      <div style="display:flex;gap:6px;margin-top:1rem">
+        ${t.status!=='published'?`<button class="btn btn-success btn-sm" onclick="showToast('Testimoni dipublish!','success')">✓ Publish</button>`:''}
+        <button class="btn btn-danger btn-sm" onclick="showToast('Testimoni dihapus!','error')">🗑 Hapus</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+function renderAdminPackages(){
+  return`<div class="dash-header"><div class="dash-title">💎 Kelola Paket Harga</div></div>
+  <div class="grid grid-3">
+    ${pricingPlans.map(p=>`<div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.25rem">
+        <div style="font-size:1.75rem">${p.icon}</div>
+        <div><div style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white)">${p.name}</div><div style="font-size:1.25rem;font-weight:800;color:var(--blue)">${formatRp(p.monthly)}</div></div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center" onclick="showToast('Edit paket ${p.name}!','info')">✏️ Edit Harga</button>
+        <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">Kelola Fitur</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+
+// ============ CUSTOMER PANEL ============
+function switchCustomerTab(t){
+  customerTab=t;
+  document.querySelectorAll('#page-customer .sidebar-item').forEach(el=>el.classList.remove('active'));
+  renderCustomerContent();
+}
+function renderCustomerContent(){
+  const el=document.getElementById('customerContent');
+  if(customerTab==='tracking')el.innerHTML=renderTracking();
+  else if(customerTab==='orders')el.innerHTML=renderCustOrders();
+  else if(customerTab==='files')el.innerHTML=renderCustFiles();
+  else if(customerTab==='invoice')el.innerHTML=renderCustInvoice();
+  else if(customerTab==='chat')el.innerHTML=renderChat();
+  else if(customerTab==='notif')el.innerHTML=renderNotif();
+  else el.innerHTML='<p style="color:var(--text2)">Konten tidak tersedia.</p>';
+}
+function renderTracking(){
+  const steps=[
+    {label:'Order Diterima',desc:'Pesanan Anda telah kami terima dan dikonfirmasi',status:'done',time:'20 Mei 2026, 10:30'},
+    {label:'Pembayaran DP',desc:'DP 50% telah dikonfirmasi',status:'done',time:'20 Mei 2026, 14:00'},
+    {label:'Desain UI/UX',desc:'Tim designer sedang mengerjakan mockup',status:'active',time:'Sedang berjalan...'},
+    {label:'Development',desc:'Pengembangan website',status:'pending',time:'Menunggu desain selesai'},
+    {label:'Testing & QA',desc:'Pengujian fitur dan performa',status:'pending',time:''},
+    {label:'Serah Terima',desc:'Website siap dilaunching!',status:'pending',time:''},
+  ];
+  return`<div class="dash-header"><div class="dash-title">📍 Tracking Project</div></div>
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:2rem">
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.75rem">
+        <div><div style="font-weight:700;color:var(--white)">Landing Page TechCo</div><div style="color:var(--text3);font-size:0.8rem;margin-top:2px">#INV-003 · Paket Pro</div></div>
+        <span class="status status-process">Diproses</span>
+      </div>
+      <div style="margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--text2);font-size:0.875rem">Progress Keseluruhan</span><span style="color:var(--blue);font-weight:700">40%</span></div>
+        <div class="progress-wrap"><div class="progress-bar" style="width:40%"></div></div>
+      </div>
+      ${steps.map(s=>`<div class="track-step">
+        <div class="track-dot ${s.status}">${s.status==='done'?'✓':s.status==='active'?'●':'○'}</div>
+        <div>
+          <div style="font-weight:600;color:${s.status==='done'?'var(--success)':s.status==='active'?'var(--blue)':'var(--text3)'};font-size:0.9375rem">${s.label}</div>
+          <div style="color:var(--text3);font-size:0.8125rem;margin-top:2px">${s.desc}</div>
+          ${s.time?`<div style="color:var(--text3);font-size:0.75rem;margin-top:4px">🕐 ${s.time}</div>`:''}
+        </div>
+      </div>`).join('')}
+    </div>
+    <div>
+      <div class="price-calc" style="position:static">
+        <div style="font-family:'Syne',sans-serif;font-weight:700;color:var(--white);margin-bottom:1.25rem">📋 Info Order</div>
+        <div class="price-row"><span style="color:var(--text2);font-size:0.875rem">Jenis</span><span style="color:var(--text);font-weight:500">Company Profile</span></div>
+        <div class="price-row"><span style="color:var(--text2);font-size:0.875rem">Paket</span><span class="badge badge-blue">Pro</span></div>
+        <div class="price-row"><span style="color:var(--text2);font-size:0.875rem">Total</span><span style="color:var(--white);font-weight:700">Rp 1.099.000</span></div>
+        <div class="price-row"><span style="color:var(--text2);font-size:0.875rem">DP Dibayar</span><span style="color:var(--success);font-weight:600">Rp 549.500</span></div>
+        <div class="price-row"><span style="color:var(--text2);font-size:0.875rem">Sisa Bayar</span><span style="color:var(--warning);font-weight:600">Rp 549.500</span></div>
+        <div class="divider"></div>
+        <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center" onclick="showToast('Chat admin dibuka!','info');switchCustomerTab('chat')">💬 Chat Admin</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderCustOrders(){
+  return`<div class="dash-header"><div class="dash-title">📋 Riwayat Order</div></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Invoice</th><th>Layanan</th><th>Paket</th><th>Status</th><th>Total</th><th>Tanggal</th></tr></thead>
+    <tbody>${ordersData.slice(0,3).map(o=>`<tr>
+      <td><code style="color:var(--blue2);font-size:0.8rem">${o.id}</code></td>
+      <td>${o.service}</td>
+      <td><span class="badge badge-blue">${o.paket}</span></td>
+      <td><span class="status status-${o.status}">${{done:'Selesai',process:'Diproses',pending:'Pending'}[o.status]}</span></td>
+      <td style="color:var(--white);font-weight:600">${formatRp(o.total)}</td>
+      <td style="color:var(--text3);font-size:0.8rem">${o.date}</td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+function renderCustFiles(){
+  const files=[
+    {name:'mockup-v1.pdf',size:'2.3 MB',type:'PDF',date:'21 Mei 2026'},
+    {name:'wireframe-final.fig',size:'4.1 MB',type:'Figma',date:'20 Mei 2026'},
+    {name:'logo-haidev.zip',size:'892 KB',type:'ZIP',date:'20 Mei 2026'},
+  ];
+  return`<div class="dash-header"><div class="dash-title">📁 File & Download</div></div>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    ${files.map(f=>`<div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);transition:var(--transition)" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="width:44px;height:44px;border-radius:10px;background:rgba(74,159,255,0.1);display:flex;align-items:center;justify-content:center;font-size:1.25rem">📄</div>
+      <div style="flex:1"><div style="font-weight:500;color:var(--white);font-size:0.9rem">${f.name}</div><div style="color:var(--text3);font-size:0.75rem">${f.size} · ${f.type} · ${f.date}</div></div>
+      <button class="btn btn-primary btn-sm" onclick="showToast('File ${f.name} didownload!','success')">📥 Download</button>
+    </div>`).join('')}
+  </div>`;
+}
+function renderCustInvoice(){
+  return`<div class="dash-header"><div class="dash-title">🧾 Invoice Saya</div></div>
+  <div class="grid grid-2">
+    ${ordersData.slice(0,3).map(o=>`<div class="card" style="cursor:pointer" onclick="showInvoice('${o.id}','Client',${o.total})">
+      <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:1rem">
+        <div><code style="color:var(--blue2);font-size:0.875rem;font-family:monospace">${o.id}</code><div style="color:var(--text2);font-size:0.8rem;margin-top:4px">${o.date}</div></div>
+        <span class="status ${o.status==='done'?'status-done':'status-pending'}">${o.status==='done'?'Lunas':'Pending'}</span>
+      </div>
+      <div style="font-size:0.9rem;color:var(--text2);margin-bottom:12px">${o.service} · Paket ${o.paket}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:var(--blue)">${formatRp(o.total)}</div>
+        <button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Invoice didownload!','success')">📥 PDF</button>
+      </div>
+    </div>`).join('')}
+  </div>`;
+}
+let chatMsgs=[
+  {role:'admin',text:'Halo! Ada yang bisa kami bantu? 😊',time:'10:00'},
+  {role:'user',text:'Halo, bagaimana progress website saya?',time:'10:05'},
+  {role:'admin',text:'Saat ini sudah di tahap desain UI/UX, estimasi selesai 2-3 hari lagi. Kami akan update segera! 🚀',time:'10:07'},
+];
+function renderChat(){
+  return`<div class="dash-header"><div class="dash-title">💬 Chat Admin</div><div class="badge badge-green">● Online</div></div>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);height:420px;display:flex;flex-direction:column;overflow:hidden">
+    <div id="chatBox" style="flex:1;padding:1.25rem;overflow-y:auto;display:flex;flex-direction:column;gap:2px">
+      ${chatMsgs.map(m=>`<div style="display:flex;flex-direction:column;align-items:${m.role==='user'?'flex-end':'flex-start'}">
+        <div class="chat-bubble ${m.role==='user'?'user':'admin'}">${m.text}</div>
+        <div style="font-size:0.7rem;color:var(--text3);margin:2px 6px">${m.time}</div>
+      </div>`).join('')}
+    </div>
+    <div style="border-top:1px solid var(--border);padding:1rem;display:flex;gap:8px">
+      <input class="form-control" id="chatInput" placeholder="Ketik pesan..." style="flex:1" onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="btn btn-primary btn-sm" onclick="sendChat()">Kirim</button>
+    </div>
+  </div>`;
+}
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  if(!inp||!inp.value.trim())return;
+  const msg=inp.value.trim();
+  const now=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  chatMsgs.push({role:'user',text:msg,time:now});
+  inp.value='';
+  renderCustomerContent();
+  setTimeout(()=>{
+    chatMsgs.push({role:'admin',text:'Terima kasih pesannya! Tim kami akan segera membalas. 🙏',time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})});
+    renderCustomerContent();
+  },1500);
+}
+function renderNotif(){
+  const notifs=[
+    {title:'Progress Update',desc:'Desain UI/UX project Anda sudah 80% selesai!',time:'2 jam lalu',read:false},
+    {title:'Pesan Baru dari Admin',desc:'Tim kami sudah merespon pertanyaan Anda',time:'5 jam lalu',read:false},
+    {title:'Invoice Baru',desc:'Invoice INV-003 sudah tersedia untuk didownload',time:'1 hari lalu',read:true},
+    {title:'Order Dikonfirmasi',desc:'Pesanan Company Profile Anda telah dikonfirmasi',time:'2 hari lalu',read:true},
+  ];
+  return`<div class="dash-header"><div class="dash-title">🔔 Notifikasi</div><button class="btn btn-ghost btn-sm" onclick="showToast('Semua notifikasi dibaca!','info')">Tandai Semua Dibaca</button></div>
+  ${notifs.map(n=>`<div class="notif-item">
+    <div class="notif-dot ${n.read?'read':''}"></div>
+    <div><div style="font-weight:${n.read?'400':'600'};color:${n.read?'var(--text2)':'var(--white)'};font-size:0.9rem">${n.title}</div>
+    <div style="color:var(--text3);font-size:0.8125rem;margin-top:2px">${n.desc}</div>
+    <div style="color:var(--text3);font-size:0.75rem;margin-top:4px">🕐 ${n.time}</div></div>
+  </div>`).join('')}`;
+}
+
+// ============ KONTAK ============
+function sendKontak(){
+  const nama=document.getElementById('k-nama').value;
+  const email=document.getElementById('k-email').value;
+  const pesan=document.getElementById('k-pesan').value;
+  if(!nama||!email||!pesan){showToast('Lengkapi semua field!','error');return;}
+  showToast('✅ Pesan berhasil dikirim! Kami akan membalas dalam 1 jam.','success');
+  document.getElementById('k-nama').value='';
+  document.getElementById('k-email').value='';
+  document.getElementById('k-pesan').value='';
+}
+
+// ============ RESPONSIVE ORDER ============
+function checkOrderLayout(){
+  const w=window.innerWidth;
+  const ol=document.getElementById('orderLayout');
+  if(ol)ol.style.gridTemplateColumns=w<900?'1fr':'1fr 380px';
+  const kl=document.getElementById('kontakLayout');
+  if(kl)kl.style.gridTemplateColumns=w<768?'1fr':'1fr 1fr';
+}
+window.addEventListener('resize',checkOrderLayout);
+
+// ============ BACK TO TOP ============
+window.addEventListener('scroll',()=>{
+  const btn=document.getElementById('backTop');
+  if(window.scrollY>400)btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+
+// ============ INIT ============
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    document.getElementById('loadingScreen').classList.add('hidden');
+    initPage('home');
+    checkOrderLayout();
+  },800);
+});
+</script>
+</body>
+</html>
